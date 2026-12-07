@@ -45,30 +45,71 @@
     URL.revokeObjectURL(a.href);
   });
 
-  /* ---------- RSVP list ----------
-     Names are saved in this browser's localStorage, so the list is only visible on the device
-     that added them. To share one list between all guests, replace load() and save() with
-     calls to a backend (Firebase, Supabase, a Google Sheet via Apps Script, etc.). */
-  const KEY = 'nhavy19-guests';
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-  const save = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
+  /* ---------- RSVP list (shared between guests) ----------
+     Paste your Firebase Realtime Database URL below (setup steps are in README.txt) and every guest
+     will see everyone's names. Leave it empty and the list only lives in this browser. */
+  const DB_URL = '';   // e.g. 'https://nhavy-19-default-rtdb.firebaseio.com'
 
-  let guests = load();
+  const MINE_KEY = 'nhavy19-mine', LOCAL_KEY = 'nhavy19-guests';
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const shared = DB_URL.trim() !== '';
+  const base = DB_URL.replace(/\/+$/, '');
+
+  let guests = [];                       // [{id, name}]
+  let mine = read(MINE_KEY);             // ids this device added, only these can be removed here
   const listEl = el('guestList'), msg = el('formMsg');
+
+  async function fetchGuests() {
+    if (!shared) return read(LOCAL_KEY);
+    const res = await fetch(base + '/guests.json');
+    if (!res.ok) throw new Error('fetch failed');
+    const data = await res.json() || {};
+    return Object.entries(data)
+      .filter(([, v]) => v && typeof v.name === 'string')
+      .sort((a, b) => (a[1].t || 0) - (b[1].t || 0))
+      .map(([id, v]) => ({ id, name: v.name.slice(0, 40) }));
+  }
+  async function addGuest(name) {
+    if (!shared) {
+      const g = { id: 'l' + Date.now(), name };
+      write(LOCAL_KEY, [...read(LOCAL_KEY), g]);
+      return g.id;
+    }
+    const res = await fetch(base + '/guests.json', { method: 'POST', body: JSON.stringify({ name, t: Date.now() }) });
+    if (!res.ok) throw new Error('add failed');
+    return (await res.json()).name;
+  }
+  async function removeGuest(id) {
+    if (!shared) { write(LOCAL_KEY, read(LOCAL_KEY).filter(g => g.id !== id)); return; }
+    const res = await fetch(base + '/guests/' + encodeURIComponent(id) + '.json', { method: 'DELETE' });
+    if (!res.ok) throw new Error('remove failed');
+  }
+
+  async function refresh(newName) {
+    try { guests = await fetchGuests(); render(newName); }
+    catch { if (!guests.length) msg.textContent = 'Could not load the list. Check your connection.'; }
+  }
 
   function render(newName) {
     listEl.innerHTML = '';
-    guests.forEach((g, i) => {
+    guests.forEach(g => {
       const li = document.createElement('li');
       const name = document.createElement('span');
-      name.textContent = g;                               // textContent keeps names safe from HTML injection
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = 'Remove';
-      btn.setAttribute('aria-label', 'Remove ' + g + ' from the list');
-      btn.addEventListener('click', () => { guests.splice(i, 1); save(guests); render(); });
-      if (g !== newName) li.style.animation = 'none';     // only animate the newest entry
-      li.append(name, btn);
+      name.textContent = g.name;                          // textContent keeps names safe from HTML injection
+      li.append(name);
+      if (mine.includes(g.id)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Remove';
+        btn.setAttribute('aria-label', 'Remove ' + g.name + ' from the list');
+        btn.addEventListener('click', async () => {
+          try { await removeGuest(g.id); mine = mine.filter(x => x !== g.id); write(MINE_KEY, mine); refresh(); }
+          catch { msg.textContent = 'Could not remove that name. Try again.'; }
+        });
+        li.append(btn);
+      }
+      if (g.name !== newName) li.style.animation = 'none'; // only animate the newest entry
       listEl.append(li);
     });
     const n = guests.length;
@@ -77,23 +118,32 @@
     el('emptyMsg').hidden = n > 0;
   }
 
-  el('rsvpForm').addEventListener('submit', e => {
+  el('rsvpForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const input = el('guestName');
+    const input = el('guestName'), submit = e.target.querySelector('button');
     const name = input.value.trim().replace(/\s+/g, ' ');
     if (!name) { msg.textContent = 'Type your name first.'; input.focus(); return; }
-    if (guests.some(g => g.toLowerCase() === name.toLowerCase())) {
-      msg.textContent = name + ' is already on the list.'; return;
-    }
-    guests.push(name);
-    save(guests);
-    render(name);
-    input.value = '';
-    msg.textContent = 'You\'re in, ' + name + '. See you on the 27th. Don\'t drive!';
-    el('coming').scrollIntoView({ behavior: 'smooth' });
-    burst();
+    submit.disabled = true;
+    try {
+      await refresh();                                    // check the latest list before adding
+      if (guests.some(g => g.name.toLowerCase() === name.toLowerCase())) {
+        msg.textContent = name + ' is already on the list.'; return;
+      }
+      const id = await addGuest(name);
+      mine.push(id); write(MINE_KEY, mine);
+      await refresh(name);
+      input.value = '';
+      msg.textContent = 'You\'re in, ' + name + '. See you on the 27th. Don\'t drive!';
+      el('coming').scrollIntoView({ behavior: 'smooth' });
+      burst();
+    } catch {
+      msg.textContent = 'Something went wrong saving your RSVP. Try again.';
+    } finally { submit.disabled = false; }
   });
+
   render();
+  refresh();
+  if (shared) setInterval(() => { if (!document.hidden) refresh(); }, 8000);   // pick up new RSVPs
 
   /* ---------- Snowfall ---------- */
   const canvas = el('snow'), ctx = canvas.getContext('2d');
