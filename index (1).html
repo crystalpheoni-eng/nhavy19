@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhavy is turning 19 · Wine night, Dec 27</title>
+  <meta name="description" content="You're invited to Nhavy's 19th birthday wine night. December 27th, 8pm.">
+  <meta name="theme-color" content="#F0ECDD">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="nav__home" href="#top">Nhavy</a>
+    <nav aria-label="Sections">
+      <a href="#details">Details</a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#coming">Coming <span id="navCount" class="nav__count">0</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="bow" viewBox="0 0 300 520" aria-hidden="true">
+        <defs>
+          <linearGradient id="rib" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8BA3C5"/>
+            <stop offset="1" stop-color="#495B7D"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#rib)" opacity=".55">
+          <path d="M150 90 C110 20 40 10 22 50 C10 85 70 110 150 90Z"/>
+          <path d="M150 90 C190 20 262 10 280 50 C292 85 232 110 150 90Z"/>
+          <path d="M146 96 C120 200 150 300 118 400 C110 440 96 470 80 500 C120 488 150 460 160 420 C180 330 150 220 164 98Z"/>
+          <path d="M156 96 C190 190 200 270 240 350 C256 390 262 430 270 470 C238 450 214 410 204 370 C190 290 150 200 148 100Z" opacity=".8"/>
+        </g>
+        <ellipse cx="152" cy="92" rx="18" ry="14" fill="#495B7D" opacity=".8"/>
+      </svg>
+
+      <div class="hero__text">
+        <h1>Nhavy is turning <span class="script">nineteen</span>, and you're invited.</h1>
+        <p class="hero__lede">A winter wine night with the people she likes best. December 27th, 8pm.</p>
+        <a class="btn" href="#rsvp">Save your spot</a>
+      </div>
+
+      <figure class="portrait" id="portrait">
+        <div class="portrait__arch"></div>
+        <img src="nhavy.png" alt="Nhavy, the birthday girl" width="931" height="1300">
+      </figure>
+    </section>
+
+    <section class="countdown" aria-live="polite">
+      <p class="label">Doors open in</p>
+      <div class="countdown__grid" id="countdown">
+        <div><span id="cd-d">--</span><small>days</small></div>
+        <div><span id="cd-h">--</span><small>hours</small></div>
+        <div><span id="cd-m">--</span><small>minutes</small></div>
+        <div><span id="cd-s">--</span><small>seconds</small></div>
+      </div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="col">
+        <p class="label">When</p>
+        <p class="big">December 27th<br>8:00 pm</p>
+        <a class="link" href="#" id="calLink">Add to calendar</a>
+      </div>
+      <div class="col">
+        <p class="label">Where</p>
+        <p class="big">1235 North Wenige Dr</p>
+        <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1235+North+Wenige+Dr">Open in Maps</a>
+      </div>
+      <div class="col col--wide">
+        <p class="label">What's happening</p>
+        <ul class="rows">
+          <li><span>Wine night</span><span>All night</span></li>
+          <li><span>Birthday toast</span><span>Sometime after 8</span></li>
+          <li class="rows__warn"><span>Don't drive</span><span>Plan your ride home</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp__inner">
+        <h2>Are you coming?</h2>
+        <p class="rsvp__sub">Add your name and you'll show up on the list below.</p>
+        <form id="rsvpForm" autocomplete="off" novalidate>
+          <label for="guestName" class="sr">Your name</label>
+          <input id="guestName" name="name" type="text" maxlength="40" placeholder="Your name" required>
+          <button class="btn btn--light" type="submit">I'm coming</button>
+        </form>
+        <p id="formMsg" class="form__msg" role="status"></p>
+      </div>
+    </section>
+
+    <section class="coming" id="coming">
+      <div class="coming__head">
+        <h2>Coming</h2>
+        <p id="comingCount" class="coming__count">0 people so far</p>
+      </div>
+      <ul id="guestList" class="guests"></ul>
+      <p id="emptyMsg" class="empty">No one yet. Be the first to RSVP.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Nhavy's 19th · December 27 · 1235 North Wenige Dr</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
