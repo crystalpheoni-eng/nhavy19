@@ -15,7 +15,6 @@ a{color:inherit}
 .nav nav{display:flex;gap:28px;font-size:14px}
 .nav nav a{text-decoration:none;color:var(--steel);transition:color .2s}
 .nav nav a:hover{color:var(--oxford)}
-.nav__count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--frost);color:var(--oxford);font-size:12px}
 
 .label{font-size:14px;color:var(--steel);margin-bottom:10px}
 .btn{display:inline-block;border:0;cursor:pointer;font:500 15px var(--sans);text-decoration:none;padding:14px 26px;border-radius:999px;background:var(--storm);color:var(--moonlight);transition:transform .2s,background .2s}
@@ -52,26 +51,6 @@ a{color:inherit}
 .rows li span:last-child{font-family:var(--sans);font-size:14px;color:var(--steel);align-self:center;text-align:right}
 .rows li:hover{padding-left:12px;background:rgba(139,163,197,.2)}
 .rows__warn span:first-child{font-style:italic}
-
-.rsvp{background:var(--oxford);color:var(--moonlight);padding:96px clamp(20px,5vw,64px)}
-.rsvp__inner{max-width:640px;margin:0 auto}
-.rsvp h2,.coming h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1}
-.rsvp__sub{margin:16px 0 32px;color:var(--frost)}
-#rsvpForm{display:flex;gap:12px;flex-wrap:wrap}
-#rsvpForm input{flex:1 1 240px;padding:14px 20px;border-radius:999px;border:1px solid var(--steel);background:var(--storm);color:var(--moonlight);font:16px var(--sans)}
-#rsvpForm input::placeholder{color:var(--frost)}
-#rsvpForm input:focus-visible{outline-color:var(--frost)}
-.form__msg{min-height:24px;margin-top:14px;font-size:14px;color:var(--frost)}
-
-.coming{padding:96px clamp(20px,5vw,64px) 120px;min-height:50vh}
-.coming__head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.coming__count{color:var(--steel);font-size:14px}
-.guests{list-style:none;border-top:1px solid rgba(35,53,77,.25)}
-.guests li{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(35,53,77,.25);font-family:var(--serif);font-size:clamp(22px,3vw,32px);animation:pop .5s cubic-bezier(.2,.8,.2,1)}
-.guests button{border:0;background:none;cursor:pointer;color:var(--steel);font:14px var(--sans);padding:6px 10px;border-radius:8px}
-.guests button:hover{background:rgba(139,163,197,.3);color:var(--oxford)}
-@keyframes pop{from{opacity:0;transform:translateX(-16px);background:rgba(139,163,197,.4)}to{opacity:1;transform:none}}
-.empty{color:var(--steel);margin-top:20px}
 
 .footer{padding:32px clamp(20px,5vw,64px);background:var(--storm);color:var(--frost);font-size:14px}
 
