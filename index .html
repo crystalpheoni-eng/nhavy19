@@ -18,8 +18,6 @@
     <a class="nav__home" href="#top">Nhavy</a>
     <nav aria-label="Sections">
       <a href="#details">Details</a>
-      <a href="#rsvp">RSVP</a>
-      <a href="#coming">Coming <span id="navCount" class="nav__count">0</span></a>
     </nav>
   </header>
 
@@ -44,7 +42,6 @@
       <div class="hero__text">
         <h1>Nhavy is turning <span class="script">nineteen</span>, and you're invited.</h1>
         <p class="hero__lede">A winter wine night with the people she likes best. December 27th, 8pm.</p>
-        <a class="btn" href="#rsvp">Save your spot</a>
       </div>
 
       <figure class="portrait" id="portrait">
@@ -82,28 +79,6 @@
           <li class="rows__warn"><span>Don't drive</span><span>Plan your ride home</span></li>
         </ul>
       </div>
-    </section>
-
-    <section class="rsvp" id="rsvp">
-      <div class="rsvp__inner">
-        <h2>Are you coming?</h2>
-        <p class="rsvp__sub">Add your name and you'll show up on the list below.</p>
-        <form id="rsvpForm" autocomplete="off" novalidate>
-          <label for="guestName" class="sr">Your name</label>
-          <input id="guestName" name="name" type="text" maxlength="40" placeholder="Your name" required>
-          <button class="btn btn--light" type="submit">I'm coming</button>
-        </form>
-        <p id="formMsg" class="form__msg" role="status"></p>
-      </div>
-    </section>
-
-    <section class="coming" id="coming">
-      <div class="coming__head">
-        <h2>Coming</h2>
-        <p id="comingCount" class="coming__count">0 people so far</p>
-      </div>
-      <ul id="guestList" class="guests"></ul>
-      <p id="emptyMsg" class="empty">No one yet. Be the first to RSVP.</p>
     </section>
   </main>
 
